@@ -106,7 +106,7 @@ function Rival:GetRewards()
 
 		tinsert(rewards, {
 			icon = (C.CurrencyInfo.GetCurrencyInfo(id) or Addon.None).iconFileID,
-			link = C.CurrencyInfo.GetCurrencyLink(id, count),
+			link = C.CurrencyInfo.GetCurrencyLink and C.CurrencyInfo.GetCurrencyLink(id, count),
 			count = count
 		})
 	end
