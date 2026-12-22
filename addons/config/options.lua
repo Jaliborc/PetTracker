@@ -3,7 +3,7 @@
 	All Rights Reserved
 --]]
 
-local Sushi, Addon = LibStub('Sushi-3.2'), PetTracker
+local Sushi, Addon = LibStub('Sushi-3.3'), PetTracker
 local L = LibStub('AceLocale-3.0'):GetLocale('PetTracker')
 local Options = PetTracker:NewModule('Options', Sushi.OptionsGroup('|Tinterface/addons/pettracker/art/compass:16:16|t PetTracker'))
 
@@ -73,7 +73,7 @@ function Options:OnCredits()
 			self:Add('Header', rank.title, GameFontHighlight, true).top = i > 1 and 20 or 0
 
 			for j, name in ipairs(rank.people) do
-				self:Add('Header', name, i > 1 and GameFontHighlight or GameFontHighlightLarge):SetWidth(180)
+				self:Add('Header', name, i > 1 and GameFontHighlight or GameFontHighlightLarge):SetWidth(180).width = false
 			end
 		end
 	end

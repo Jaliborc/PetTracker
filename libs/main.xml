@@ -1,6 +1,4 @@
 <Ui>
-	<Include file="TaintLess\TaintLess.xml"/>
-
 	<Script file="LibStub\LibStub.lua"/>
 	<Script file="CallbackHandler-1.0\CallbackHandler-1.0.lua"/>
 	<Script file="WildAddon-1.1\WildAddon-1.1.lua"/>
@@ -8,7 +6,17 @@
 
 	<Include file="C_Everywhere\C_Everywhere.xml"/>
 	<Include file="Poncho-2.0\Poncho-2.0.xml"/>
-	<Include file="Sushi-3.2\Sushi-3.2.xml"/>
+
+	<Script file="Sushi-3.3\Sushi-3.3.lua"/>
+	<Script file="Sushi-3.3\classes\core\Callable.lua"/>
+	<Script file="Sushi-3.3\classes\core\Tipped.lua"/>
+	<Script file="Sushi-3.3\classes\buttons\Clickable.lua"/>
+	<Script file="Sushi-3.3\classes\buttons\Texted.lua"/>
+	<Script file="Sushi-3.3\classes\buttons\Red.lua"/>
+	<Script file="Sushi-3.3\classes\buttons\Header.lua"/>
+	<Script file="Sushi-3.3\classes\misc\Canvas.lua"/>
+	<Script file="Sushi-3.3\classes\groups\Group.lua"/>
+	<Script file="Sushi-3.3\classes\groups\Popup.lua"/>
 
 	<Script file="MutexDelay-1.0\MutexDelay-1.0.lua"/>
 	<Script file="StaleCheck-1.0\StaleCheck-1.0.lua"/>

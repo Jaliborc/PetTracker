@@ -1,4 +1,6 @@
 <Ui>
+  <Include file="..\..\libs\battle.xml"/>
+
   <Script file="battle.lua"/>
 
   <Script file="alerts.lua"/>

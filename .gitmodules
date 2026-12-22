@@ -18,8 +18,8 @@
 	path = libs/MutexDelay-1.0
 	url = https://github.com/Jaliborc/MutexDelay-1.0.git
 
-[submodule "Sushi-3.2"]
-	path = libs/Sushi-3.2
+[submodule "Sushi-3.3"]
+	path = libs/Sushi-3.3
 	url = https://github.com/Jaliborc/Sushi-3.2.git
 	
 [submodule "CustomSearch-1.0"]

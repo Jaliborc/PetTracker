@@ -5,7 +5,7 @@ All Rights Reserved
 
 local Addon = _G[(...):match('[^_]+')]
 local L = LibStub('AceLocale-3.0'):GetLocale('PetTracker')
-local Alerts = Addon:NewModule('Alerts', LibStub('Sushi-3.2').Glowbox(PetBattleFrame, L.UpgradeAlert, 'TOP'))
+local Alerts = Addon:NewModule('Alerts', LibStub('Sushi-3.3').Glowbox(PetBattleFrame, L.UpgradeAlert, 'TOP'))
 
 function Alerts:OnLoad()
 	self:Verify()
@@ -25,7 +25,7 @@ function Alerts:Verify()
 	if not upgrades and Addon.Battle:IsWildBattle() and not self.popped and Addon.sets.forfeit then
 		self.popped = true
 
-		LibStub('Sushi-3.2').Popup {
+		LibStub('Sushi-3.3').Popup {
 			text = L.AskForfeit, button1 = QUIT, button2 = NO,
 			OnAccept = C_PetBattles.ForfeitGame
     	}

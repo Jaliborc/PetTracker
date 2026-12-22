@@ -1,3 +1,11 @@
 <Ui>
-    <Script file="CustomTutorials-2.1\CustomTutorials-2.1.lua"/>
+	<Script file="Sushi-3.3\classes\core\Labeled.lua"/>
+	<Script file="Sushi-3.3\classes\buttons\ExpandHeader.lua"/>
+	<Script file="Sushi-3.3\classes\checks\Check.lua"/>
+	<Script file="Sushi-3.3\classes\edits\Editable.lua"/>
+	<Script file="Sushi-3.3\classes\edits\Box.lua"/>
+	<Script file="Sushi-3.3\classes\drops\Choice.lua"/>
+	<Script file="Sushi-3.3\classes\options\Options.lua"/>
+
+	<Script file="CustomTutorials-2.1\CustomTutorials-2.1.lua"/>
 </Ui>

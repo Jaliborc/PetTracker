@@ -11,8 +11,28 @@
   4.x.x
 [ignore]
   PetTracker/addons/main/tests/
-  PetTracker/libs/Sushi-3.2/tests/
+  PetTracker/libs/C_Everywhere/Tests.lua
   PetTracker/libs/Poncho-2.0/Tests.lua
+  PetTracker/libs/Sushi-3.3/tests/
+  PetTracker/libs/Sushi-3.3/Sushi-3.3.xml
+  PetTracker/libs/Sushi-3.3/classes/classes.xml
+  PetTracker/libs/Sushi-3.3/classes/buttons/Card.lua
+  PetTracker/libs/Sushi-3.3/classes/buttons/Gray.lua
+  PetTracker/libs/Sushi-3.3/classes/buttons/Help.lua
+  PetTracker/libs/Sushi-3.3/classes/buttons/Onyx.lua
+  PetTracker/libs/Sushi-3.3/classes/checks/Card.lua
+  PetTracker/libs/Sushi-3.3/classes/checks/Expand.lua
+  PetTracker/libs/Sushi-3.3/classes/checks/Icon.lua
+  PetTracker/libs/Sushi-3.3/classes/drops/Button.lua
+  PetTracker/libs/Sushi-3.3/classes/drops/Dropdown.lua
+  PetTracker/libs/Sushi-3.3/classes/edits/Dark.lua
+  PetTracker/libs/Sushi-3.3/classes/edits/Money.lua
+  PetTracker/libs/Sushi-3.3/classes/groups/FauxScroll.lua
+  PetTracker/libs/Sushi-3.3/classes/groups/Scroll.lua
+  PetTracker/libs/Sushi-3.3/classes/misc/Color.lua
+  PetTracker/libs/Sushi-3.3/classes/misc/Keybinding.lua
+  PetTracker/libs/Sushi-3.3/classes/misc/Slider.lua
+  PetTracker/libs/Sushi-3.3/classes/options/ScrollingOptions.lua
 [checkpoint]
   git 26669490df20f40cdfa2d3618f7c6cfd23d4316f
   changelog_version 12.1.9
