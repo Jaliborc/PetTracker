@@ -1,3 +1,9 @@
+### 12.1.11-b
+* Automated database update. Beep boop!
+
+### 12.1.11-a
+* Automated database update. Beep boop!
+
 ### 12.1.11
 * __Retail__: Updated for Echoes of the Worldcore.
 
