@@ -5,7 +5,13 @@ All Rights Reserved
 
 local ADDON, Addon = ...
 local Pet = Addon.Entity:NewClass('Pet')
+local Journal = LibStub('LibPetJournal-2.0')
 local L = LibStub('AceLocale-3.0'):GetLocale(ADDON)
+local Owned
+
+Journal.RegisterCallback(Pet, 'PetListUpdated', function()
+	Owned = nil
+end)
 
 
 --[[ Construct ]]--
@@ -15,6 +21,10 @@ function Pet:New(id)
 end
 
 function Pet:Display()
+	if InCombatLockdown() then
+		return
+	end
+
 	self:Super(Pet):Display()
 	CollectionsJournal_SetTab(CollectionsJournal, 2)
 
@@ -57,14 +67,27 @@ function Pet:GetOwnedText()
 end
 
 function Pet:GetOwned()
-	local owned = {}
-	for _, pet in LibStub('LibPetJournal-2.0'):IteratePetIDs() do
-		if C_PetJournal.GetPetInfoByPetID(pet) == self:GetSpecie() then
-			tinsert(owned, Pet(pet))
+	if not Owned then
+		if not Journal:IsLoaded() then
+			return Addon.None
+		end
+
+		Owned = {}
+		for _, id in Journal:IteratePetIDs() do
+			local specie = C_PetJournal.GetPetInfoByPetID(id)
+			if specie then
+				local list = Owned[specie]
+				if not list then
+					list = {}
+					Owned[specie] = list
+				end
+				tinsert(list, Pet(id))
+			end
 		end
 	end
 
-	return owned
+	local specie = self:GetSpecie()
+	return specie and Owned[specie] or Addon.None
 end
 
 

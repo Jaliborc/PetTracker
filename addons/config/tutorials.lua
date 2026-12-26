@@ -15,8 +15,17 @@ function Tutorials:OnLoad()
 	self:Start()
 
 	self:HookShown(WorldMapFrame, 'Load')
-	self:RegisterEvent('ADDON_LOADED', 'Load')
+	if not Addon.RivalsJournal then
+		self:RegisterEvent('ADDON_LOADED', 'OnAddonLoaded')
+	end
 	self:RegisterSignal('OPTIONS_RESET', 'Start')
+end
+
+function Tutorials:OnAddonLoaded(addon)
+	if addon == 'PetTracker_Journal' then
+		self:UnregisterEvent('ADDON_LOADED')
+		C_Timer.After(0, function() self:Load() end)
+	end
 end
 
 function Tutorials:Load()

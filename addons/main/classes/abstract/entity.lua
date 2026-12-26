@@ -18,6 +18,10 @@ Entity.SourceIcons = {
 }
 
 function Entity:Display()
+	if InCombatLockdown() then
+		return
+	end
+
 	CollectionsJournal_LoadUI()
 	HideUIPanel(WorldMapFrame)
 	ShowUIPanel(CollectionsJournal)

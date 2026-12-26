@@ -20,10 +20,10 @@ function Addon:OnLoad()
 		switcher = true, alertUpgrades = true, forfeit = true, minAlertQuality = 1
 	})
 
-	if self.sets.tutorial == 12 then
+	if (self.sets.tutorial or 0) >= 11 then
 		SettingsPanel.CategoryList:HookScript('OnShow', function() AddOnUtil.LoadAddOn(ADDON .. '_Config') end)
 	else
-		AddOnUtil.LoadAddOn(ADDON .. '_Config')
+		C_Timer.After(0, function() AddOnUtil.LoadAddOn(ADDON .. '_Config') end)
 	end
 
 	LibStub('LibPetJournal-2.0').RegisterCallback(self, 'PostPetListUpdated', 'OnPetsChanged')

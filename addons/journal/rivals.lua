@@ -21,7 +21,6 @@ function Journal:OnStartup()
 	hooksecurefunc('PetJournal_UpdatePetLoadOut', function() self:OnVisibility() end)
 	hooksecurefunc('PetJournal_UpdatePetCard', function() self:OnVisibility() end)
 
-	self.OnStartup = nop
 	self.Inset:Hide()
 	self.TitleContainer.TitleText:SetText(L.Rivals)
 	self.List.scrollBar.doNotHide = true
@@ -92,9 +91,10 @@ function Journal:OnStartup()
 		self.History[i] = record
 	end
 
+	self.OnStartup = nop
 	self:SetScript('OnShow', self.OnShow)
 	self:SetScript('OnHide', self.OnHide)
-	self:SetRival(Addon.Rival(Addon.RivalOrder[1]))
+	self:SetRival(self.List.selected or Addon.Rival(Addon.RivalOrder[1]))
 	self:SetTab(1)
 	self:OnShow()
 end
@@ -126,7 +126,7 @@ function Journal:OnVisibility()
 		MountJournal.MountDisplay.ModelScene:SetShown(show)
 	end
 
-	if MountJournal.ToggleDynamicFlightFlyoutButton then
+	if not InCombatLockdown() and MountJournal.ToggleDynamicFlightFlyoutButton then
 		MountJournal.ToggleDynamicFlightFlyoutButton:SetShown(show and MountJournal:IsShown())
 	end
 
@@ -201,7 +201,7 @@ function Journal.List:update()
 			button.model.level:SetText(rival:GetLevel())
 			button.petTypeIcon:SetTexture(rival:GetTypeIcon())
 			button.model.quality:SetVertexColor(rival:GetColor():GetRGB())
-			button.selectedTexture:SetShown(rival.id == self.selected.id)
+			button.selectedTexture:SetShown(self.selected and rival.id == self.selected.id)
 
 			if button.model:GetDisplayInfo() ~= rival.model then
 				button.model:SetDisplayInfo(rival.model)
@@ -217,6 +217,9 @@ end
 
 function Journal:Update()
 	local rival = self.List.selected
+	if not rival or not self.Slots then
+		return
+	end
 
 	if self.Card:IsShown() then
 		self.Card:Display(rival)
@@ -262,20 +265,24 @@ function Journal.Card:Display(rival)
 
 		for i, loot in pairs(rewards) do
 			local slot = self[i]
-			slot.icon:SetTexture(loot.icon)
-			slot.icon:SetDesaturated(completed)
-			slot.Count:SetText(loot.count)
-			slot.link = loot.link
-			slot:Show()
+			if slot then
+				slot.icon:SetTexture(loot.icon)
+				slot.icon:SetDesaturated(completed)
+				slot.Count:SetText(loot.count)
+				slot.link = loot.link
+				slot:Show()
+			end
 		end
 
 		if rival.gold > 0 then
 			local slot = self[#rewards+1]
-			slot.icon:SetTexture('Interface/icons/inv_misc_coin_01')
-			slot.icon:SetDesaturated(completed)
-			slot.Count:SetText(rival.gold)
-			slot.link = nil
-			slot:Show()
+			if slot then
+				slot.icon:SetTexture('Interface/icons/inv_misc_coin_01')
+				slot.icon:SetDesaturated(completed)
+				slot.Count:SetText(rival.gold)
+				slot.link = nil
+				slot:Show()
+			end
 		end
 	end
 end

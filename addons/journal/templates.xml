@@ -100,10 +100,12 @@
     <HighlightTexture file="Interface\Buttons\ButtonHilight-Square" alphaMode="ADD"/>
     <Scripts>
       <OnClick>
-        CollectionsJournal_LoadUI()
-        ShowUIPanel(CollectionsJournal)
-        CollectionsJournal_SetTab(CollectionsJournal, 2)
-        PetJournal_SelectPet(PetJournal, self.id)
+        if not InCombatLockdown() then
+          CollectionsJournal_LoadUI()
+          ShowUIPanel(CollectionsJournal)
+          CollectionsJournal_SetTab(CollectionsJournal, 2)
+          PetJournal_SelectPet(PetJournal, self.id)
+        end
       </OnClick>
       <OnEnter>
         GameTooltip:SetOwner(self, 'ANCHOR_BOTTOMRIGHT')

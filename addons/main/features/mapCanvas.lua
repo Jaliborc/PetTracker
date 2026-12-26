@@ -5,14 +5,15 @@
 
 local ADDON, Addon = ...
 local MapCanvas = Addon:NewModule('MapCanvas', 'MutexDelay-1.0')
+local hovered = {}
 
 
 --[[ Startup ]]--
 
 function MapCanvas:OnLoad()
-	self.Tip, self.Pins = Addon.MultiTip(UIParent), {}
-	self.Tip:SetScript('OnUpdate', function() self:AnchorTip() end)
-	self:RegisterEvent('TOOLTIP_DATA_UPDATE', 'Delay', 0, 'UpdateAll')
+	self.Tip, self.Pins, self.Hovered = Addon.MultiTip(UIParent), {}, {}
+	self.Tip:SetScript('OnUpdate', nil)
+	self:RegisterEvent('TOOLTIP_DATA_UPDATE', 'OnTooltipData')
 	self:RegisterSignal('COLLECTION_CHANGED', 'UpdateAll')
 	self:RegisterSignal('OPTIONS_CHANGED', 'UpdateAll')
 	self:RegisterEvent('CVAR_UPDATE', 'OnCVar')
@@ -29,6 +30,14 @@ function MapCanvas:OnCVar(var)
 	end
 end
 
+function MapCanvas:OnTooltipData()
+	for frame in pairs(self.Pins) do
+		if frame:IsVisible() then
+			return self:Delay(0, 'UpdateAll')
+		end
+	end
+end
+
 
 --[[ Global API ]]--
 
@@ -42,23 +51,64 @@ end
 
 
 function MapCanvas:AnchorTip()
-	if GameTooltip:IsVisible() then
-		self.Tip:Hide()
-	else
-		self.Tip:SetOwner(UIParent, 'ANCHOR_CURSOR')
+	local now = GetTime()
+	if self.lastTipTime == now then
+		return
+	end
+	self.lastTipTime = now
 
-		for frame, pins in pairs(self.Pins) do
-			if frame:IsVisible() then
-				for _, pin in ipairs(pins) do
-					if pin:IsMouseOver() then
-						pin:OnTooltip(self.Tip)
-					end
+	if GameTooltip:IsVisible() then
+		if self.Tip:IsShown() then
+			self.Tip:Hide()
+			wipe(self.Hovered)
+		end
+		return
+	end
+
+	local count = 0
+	for frame, pins in pairs(self.Pins) do
+		if #pins > 0 and frame:IsVisible() and frame:IsMouseOver(20, -20, -20, 20) then
+			for _, pin in ipairs(pins) do
+				if pin:IsMouseOver() then
+					count = count + 1
+					hovered[count] = pin
 				end
 			end
+		end
+	end
+
+	if count == 0 then
+		if self.Tip:IsShown() then
+			self.Tip:Hide()
+			wipe(self.Hovered)
+		end
+		return
+	end
+
+	local changed = count ~= #self.Hovered
+	if not changed then
+		for i = 1, count do
+			if hovered[i] ~= self.Hovered[i] then
+				changed = true
+				break
+			end
+		end
+	end
+
+	if changed or not self.Tip:IsShown() then
+		wipe(self.Hovered)
+		self.Tip:SetOwner(UIParent, 'ANCHOR_CURSOR')
+
+		for i = 1, count do
+			local pin = hovered[i]
+			self.Hovered[i] = pin
+			pin:OnTooltip(self.Tip)
 		end
 
 		self.Tip:Show()
 	end
+
+	wipe(hovered)
 end
 
 
@@ -87,6 +137,12 @@ function MapCanvas:Clear(frame)
 		pin:Release()
 	end
 	wipe(self.Pins[frame])
+
+	if #self.Hovered > 0 then
+		wipe(self.Hovered)
+		self.Tip:Hide()
+		self.lastTipTime = nil
+	end
 end
 
 function MapCanvas:Draw(frame)

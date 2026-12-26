@@ -39,6 +39,10 @@ function Rival:New(id)
 end
 
 function Rival:Display()
+	if InCombatLockdown() then
+		return
+	end
+
 	self:Super(Rival):Display()
 
 	if Addon.RivalsJournal then
