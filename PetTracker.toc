@@ -12,6 +12,6 @@
 ## SavedVariablesPerCharacter: PetTracker_State
 ## SavedVariables: PetTracker_Sets
 ## Interface: 120107, 50504
-## Version: 12.1.11-a
+## Version: 12.1.11-b
 
 addons\main\main.xml
