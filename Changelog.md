@@ -1,3 +1,16 @@
+### 12.1.12
+* __Retail__: Updated database with the intentional fixes for issues introduced in the automated builds:
+  * Removed the Founder's Point and Razorwind Shores listings (484 in total), along with placeholder listings on the Azeroth, Eastern Kingdoms, Cosmic, and Quel'Thalas maps.
+  * Removed Akiki, incorrectly listed in Founder's Point since 12.1: its true source is the Dead End quest in Zul'Aman.
+  * Restored locations that 12.1.11-a had dropped, including Orgrimmar, Dalaran, Darkmoon Island, and classic raid and dungeon pets (Naxxramas, Karazhan, Molten Core, Tempest Keep, and others).
+  * Razortooth Bear Cub no longer appears in Tyrhold Reservoir.
+* __Mists__: Fixed a bug related to currency lookup.
+* Removed Taintless (reports say now it CAUSES taint, instead of preventing).
+* Map pins no longer capture right-clicks, making it easier to navigate maps.
+* Tutorial window design now adapts to game version.
+* Upgraded to Sushi-3.3.
+* Updated dependencies.
+
 ### 12.1.11-b
 * Automated database update. Beep boop!
 

@@ -9,7 +9,7 @@ Pin.FrameLevel = 'PIN_FRAME_LEVEL_DIG_SITE'
 
 function Pin:Construct()
 	local b = self:Super(Pin):Construct()
-	b:RegisterForClicks('LeftButtonUp', 'RightButtonUp')
+	b:RegisterForClicks('LeftButtonUp')
 	return b
 end
 
